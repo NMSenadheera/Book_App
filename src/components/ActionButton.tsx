@@ -7,12 +7,14 @@ interface ActionButtonProps extends PropsWithChildren {
   label: string;
   onPress: () => void;
   secondary?: boolean;
+  disabled?: boolean;
 }
 
 export function ActionButton({
   label,
   onPress,
   secondary = false,
+  disabled = false,
   children,
 }: ActionButtonProps) {
   const theme = useTheme();
@@ -27,6 +29,7 @@ export function ActionButton({
       gap: theme.spacing.sm,
       justifyContent: 'center',
       minHeight: 48,
+      opacity: disabled ? 0.6 : 1,
       paddingHorizontal: theme.spacing.md,
       paddingVertical: theme.spacing.sm,
     },
@@ -41,6 +44,7 @@ export function ActionButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      disabled={disabled}
       onPress={onPress}
       style={styles.button}
     >
