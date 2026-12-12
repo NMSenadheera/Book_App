@@ -55,7 +55,7 @@ export function LoginScreen({ navigation, route }: Props) {
   return (
     <ScreenLayout
       title="Welcome to ReadList"
-      description="Sign in with your DummyJSON account to discover and save books."
+      description="Sign in with your account to discover and save books."
     >
       {route.params?.registrationSuccess ? (
         <Text style={styles.message}>
