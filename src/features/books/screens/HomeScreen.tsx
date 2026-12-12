@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 
-import { useAppSelector } from '../../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import type { HomeStackParamList } from '../../../app/navigation/types';
 import { ActionButton } from '../../../components/ActionButton';
 import { useTheme } from '../../../theme/ThemeProvider';
@@ -18,13 +18,18 @@ import { BookCard } from '../components/BookCard';
 import { SubjectChips } from '../components/SubjectChips';
 import { useGetBooksBySubjectQuery } from '../api/openLibraryApi';
 import type { BookSubject } from '../types';
+import { toggleFavourite } from '../../favourites/favouritesSlice';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
   const theme = useTheme();
+  const dispatch = useAppDispatch();
   const { width } = useWindowDimensions();
   const firstName = useAppSelector((state) => state.auth.user?.firstName);
+  const favouriteWorkIds = useAppSelector(
+    (state) => state.favourites.workIds,
+  );
   const [selectedSubject, setSelectedSubject] =
     useState<BookSubject>('fiction');
   const {
@@ -156,8 +161,12 @@ export function HomeScreen({ navigation }: Props) {
             <View style={styles.item}>
               <BookCard
                 book={item}
+                isFavourite={favouriteWorkIds.includes(item.workId)}
                 onPress={() =>
                   navigation.navigate('Details', { workId: item.workId })
+                }
+                onToggleFavourite={() =>
+                  dispatch(toggleFavourite(item.workId))
                 }
               />
             </View>

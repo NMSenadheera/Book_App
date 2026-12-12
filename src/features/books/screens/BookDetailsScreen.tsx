@@ -20,7 +20,8 @@ import type {
 import { ActionButton } from '../../../components/ActionButton';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { useGetWorkDetailsQuery } from '../api/openLibraryApi';
-import { removeFavourite, addFavourite } from '../../favourites/favouritesSlice';
+import { FavouriteToggle } from '../../favourites/components/FavouriteToggle';
+import { toggleFavourite } from '../../favourites/favouritesSlice';
 import { parseDescription } from '../utils/description';
 import { buildCoverUrl } from '../utils/coverUrl';
 
@@ -109,9 +110,6 @@ export function BookDetailsScreen({ navigation, route }: Props) {
     placeholder: {
       color: theme.colors.secondaryText,
     },
-    favouriteButton: {
-      alignSelf: 'flex-start',
-    },
   });
 
   useLayoutEffect(() => {
@@ -135,12 +133,6 @@ export function BookDetailsScreen({ navigation, route }: Props) {
     }
 
     return error?.message ?? 'Could not load this book. Please try again.';
-  };
-
-  const toggleFavourite = () => {
-    dispatch(
-      isFavourite ? removeFavourite(workId) : addFavourite(workId),
-    );
   };
 
   if (isFetching) {
@@ -206,21 +198,10 @@ export function BookDetailsScreen({ navigation, route }: Props) {
           )}
         </View>
         <Text style={styles.title}>{book.title}</Text>
-        <View style={styles.favouriteButton}>
-          <ActionButton
-            label={isFavourite ? 'Remove from favourites' : 'Add to favourites'}
-            onPress={toggleFavourite}
-            secondary={!isFavourite}
-          >
-            <Feather
-              accessible={false}
-              color={isFavourite ? theme.colors.onPrimary : theme.colors.primary}
-              fill={isFavourite ? theme.colors.onPrimary : 'transparent'}
-              name="heart"
-              size={20}
-            />
-          </ActionButton>
-        </View>
+        <FavouriteToggle
+          isFavourite={isFavourite}
+          onPress={() => dispatch(toggleFavourite(workId))}
+        />
         <Text style={styles.sectionTitle}>Description</Text>
         <Text style={styles.body}>
           {description || 'No description is available for this book.'}

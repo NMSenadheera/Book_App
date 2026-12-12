@@ -20,8 +20,21 @@ const favouritesSlice = createSlice({
     removeFavourite(state, action: PayloadAction<string>) {
       state.workIds = state.workIds.filter((workId) => workId !== action.payload);
     },
+    toggleFavourite(state, action: PayloadAction<string>) {
+      if (state.workIds.includes(action.payload)) {
+        state.workIds = state.workIds.filter(
+          (workId) => workId !== action.payload,
+        );
+      } else {
+        state.workIds.push(action.payload);
+      }
+    },
   },
 });
 
-export const { addFavourite, removeFavourite } = favouritesSlice.actions;
+export const {
+  addFavourite,
+  removeFavourite,
+  toggleFavourite,
+} = favouritesSlice.actions;
 export default favouritesSlice.reducer;
