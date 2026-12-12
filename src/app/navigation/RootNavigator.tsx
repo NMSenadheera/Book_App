@@ -28,7 +28,7 @@ export function RootNavigator() {
   }, [dispatch]);
 
   const navigationTheme: Theme = {
-    dark: theme.colors.background === '#17151B',
+    dark: theme.mode === 'dark',
     colors: {
       primary: theme.colors.primary,
       background: theme.colors.background,

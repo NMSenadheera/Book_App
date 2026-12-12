@@ -22,8 +22,8 @@ export function AppNavigator() {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
           minHeight: 64,
-          paddingBottom: 8,
-          paddingTop: 6,
+          paddingBottom: theme.spacing.sm,
+          paddingTop: theme.spacing.tabBarTop,
         },
         tabBarIcon: ({ color, size }) => {
           const iconName =

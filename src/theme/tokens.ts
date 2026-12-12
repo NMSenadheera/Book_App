@@ -1,4 +1,5 @@
 export interface ThemeTokens {
+  mode: 'light' | 'dark';
   colors: {
     background: string;
     surface: string;
@@ -12,6 +13,7 @@ export interface ThemeTokens {
   spacing: {
     xs: number;
     sm: number;
+    tabBarTop: number;
     md: number;
     lg: number;
     xl: number;
@@ -33,6 +35,7 @@ export interface ThemeTokens {
 const spacing = {
   xs: 4,
   sm: 8,
+  tabBarTop: 6,
   md: 16,
   lg: 24,
   xl: 32,
@@ -54,6 +57,7 @@ const radii = {
 
 export const themes: Record<'light' | 'dark', ThemeTokens> = {
   light: {
+    mode: 'light',
     colors: {
       background: '#F7F5F0',
       surface: '#FFFFFF',
@@ -69,6 +73,7 @@ export const themes: Record<'light' | 'dark', ThemeTokens> = {
     radii,
   },
   dark: {
+    mode: 'dark',
     colors: {
       background: '#17151B',
       surface: '#24212A',

@@ -4,13 +4,15 @@ import { PersistGate } from 'redux-persist/integration/react';
 
 import { persistor, store } from './src/app/store';
 import { RootNavigator } from './src/app/navigation/RootNavigator';
-import { ThemeProvider } from './src/theme/ThemeProvider';
+import { ThemeProvider, useTheme } from './src/theme/ThemeProvider';
 
 function ReadListApp() {
+  const theme = useTheme();
+
   return (
     <>
       <RootNavigator />
-      <StatusBar style="auto" />
+      <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
     </>
   );
 }
