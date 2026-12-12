@@ -7,6 +7,7 @@ export interface ThemeTokens {
     secondaryText: string;
     primary: string;
     onPrimary: string;
+    favourite: string;
     border: string;
     error: string;
   };
@@ -65,6 +66,7 @@ export const themes: Record<'light' | 'dark', ThemeTokens> = {
       secondaryText: '#6E6860',
       primary: '#6C4AB6',
       onPrimary: '#FFFFFF',
+      favourite: '#C6285C',
       border: '#E5E0D8',
       error: '#B42318',
     },
@@ -81,6 +83,7 @@ export const themes: Record<'light' | 'dark', ThemeTokens> = {
       secondaryText: '#B8B0C3',
       primary: '#B69AE8',
       onPrimary: '#211632',
+      favourite: '#FF7FA4',
       border: '#3A3542',
       error: '#FF8A80',
     },

@@ -18,4 +18,4 @@ Use this template to record AI assistance used during the project. Summarize pro
 
 ## Entries
 
-<!-- Copy the entry template above for each AI-assisted task. -->
+

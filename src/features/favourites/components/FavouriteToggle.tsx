@@ -92,8 +92,8 @@ export function FavouriteToggle({ workId }: FavouriteToggleProps) {
     >
       <Feather
         accessible={false}
-        color={theme.colors.primary}
-        fill={isFavourite ? theme.colors.primary : 'transparent'}
+        color={isFavourite ? theme.colors.favourite : theme.colors.primary}
+        fill={isFavourite ? theme.colors.favourite : 'transparent'}
         name="heart"
         size={22}
       />
