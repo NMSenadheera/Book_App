@@ -2,10 +2,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistReducer, persistStore } from 'redux-persist';
 
+import authReducer from '../features/auth/authSlice';
 import favouritesReducer from '../features/favourites/favouritesSlice';
 import themeReducer from '../features/settings/themeSlice';
 
 const rootReducer = combineReducers({
+  auth: authReducer,
   favourites: favouritesReducer,
   theme: themeReducer,
 });
