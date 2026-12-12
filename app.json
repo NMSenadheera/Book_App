@@ -23,7 +23,15 @@
     },
     "plugins": [
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ReadList needs access to your photos so you can attach them to favourite books.",
+          "cameraPermission": "ReadList needs camera access so you can take a photo for a favourite book.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }

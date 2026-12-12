@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native';
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { useAppSelector } from '../../../app/hooks';
 import type {
   FavouritesStackParamList,
   HomeStackParamList,
@@ -21,7 +21,7 @@ import { ActionButton } from '../../../components/ActionButton';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { useGetWorkDetailsQuery } from '../api/openLibraryApi';
 import { FavouriteToggle } from '../../favourites/components/FavouriteToggle';
-import { toggleFavourite } from '../../favourites/favouritesSlice';
+import { FavouriteNotesPhotos } from '../../favourites/components/FavouriteNotesPhotos';
 import { parseDescription } from '../utils/description';
 import { buildCoverUrl } from '../utils/coverUrl';
 
@@ -34,7 +34,6 @@ type Props = CompositeScreenProps<HomeProps, FavouritesProps>;
 
 export function BookDetailsScreen({ navigation, route }: Props) {
   const { workId } = route.params;
-  const dispatch = useAppDispatch();
   const theme = useTheme();
   const [coverFailed, setCoverFailed] = useState(false);
   const isFavourite = useAppSelector((state) =>
@@ -198,10 +197,8 @@ export function BookDetailsScreen({ navigation, route }: Props) {
           )}
         </View>
         <Text style={styles.title}>{book.title}</Text>
-        <FavouriteToggle
-          isFavourite={isFavourite}
-          onPress={() => dispatch(toggleFavourite(workId))}
-        />
+        <FavouriteToggle workId={workId} />
+        {isFavourite ? <FavouriteNotesPhotos workId={workId} /> : null}
         <Text style={styles.sectionTitle}>Description</Text>
         <Text style={styles.body}>
           {description || 'No description is available for this book.'}

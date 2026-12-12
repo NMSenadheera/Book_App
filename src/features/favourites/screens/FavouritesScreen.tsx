@@ -1,16 +1,14 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { FlatList, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
-import { useAppDispatch, useAppSelector } from '../../../app/hooks';
+import { useAppSelector } from '../../../app/hooks';
 import type { FavouritesStackParamList } from '../../../app/navigation/types';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { FavouriteBookRow } from '../components/FavouriteBookRow';
-import { toggleFavourite } from '../favouritesSlice';
 
 type Props = NativeStackScreenProps<FavouritesStackParamList, 'Favourites'>;
 
 export function FavouritesScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
   const theme = useTheme();
   const workIds = useAppSelector((state) => state.favourites.workIds);
   const styles = StyleSheet.create({
@@ -66,7 +64,6 @@ export function FavouritesScreen({ navigation }: Props) {
           renderItem={({ item: workId }) => (
             <FavouriteBookRow
               onOpen={() => navigation.navigate('Details', { workId })}
-              onRemove={() => dispatch(toggleFavourite(workId))}
               workId={workId}
             />
           )}

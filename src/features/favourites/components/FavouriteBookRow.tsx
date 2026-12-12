@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { ActionButton } from '../../../components/ActionButton';
+import { useAppSelector } from '../../../app/hooks';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { useGetWorkDetailsQuery } from '../../books/api/openLibraryApi';
 import { buildCoverUrl } from '../../books/utils/coverUrl';
@@ -18,16 +19,18 @@ import { FavouriteToggle } from './FavouriteToggle';
 interface FavouriteBookRowProps {
   workId: string;
   onOpen: () => void;
-  onRemove: () => void;
 }
 
 export function FavouriteBookRow({
   workId,
   onOpen,
-  onRemove,
 }: FavouriteBookRowProps) {
   const theme = useTheme();
   const [coverFailed, setCoverFailed] = useState(false);
+  const note = useAppSelector((state) => state.favourites.notes?.[workId]);
+  const photoUri = useAppSelector(
+    (state) => state.favourites.photoUris?.[workId],
+  );
   const { currentData: book, isError, isFetching, refetch } =
     useGetWorkDetailsQuery(workId);
   const coverUrl = buildCoverUrl(book?.covers?.[0]);
@@ -75,6 +78,21 @@ export function FavouriteBookRow({
       color: theme.colors.secondaryText,
       fontSize: theme.typography.caption,
     },
+    personalData: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      gap: theme.spacing.sm,
+    },
+    notePreview: {
+      color: theme.colors.secondaryText,
+      flex: 1,
+      fontSize: theme.typography.caption,
+    },
+    personalPhoto: {
+      borderRadius: theme.radii.sm,
+      height: 48,
+      width: 48,
+    },
     error: {
       color: theme.colors.error,
       fontSize: theme.typography.caption,
@@ -120,6 +138,22 @@ export function FavouriteBookRow({
                 {book.subjects.slice(0, 2).join(' · ')}
               </Text>
             ) : null}
+            {note || photoUri ? (
+              <View style={styles.personalData}>
+                {note ? (
+                  <Text numberOfLines={2} style={styles.notePreview}>
+                    {note}
+                  </Text>
+                ) : null}
+                {photoUri ? (
+                  <Image
+                    accessibilityLabel="Attached personal photo"
+                    source={{ uri: photoUri }}
+                    style={styles.personalPhoto}
+                  />
+                ) : null}
+              </View>
+            ) : null}
             {isFetching ? (
               <ActivityIndicator
                 accessibilityLabel="Loading saved book"
@@ -129,7 +163,7 @@ export function FavouriteBookRow({
             ) : null}
           </View>
         </Pressable>
-        <FavouriteToggle isFavourite onPress={onRemove} />
+        <FavouriteToggle workId={workId} />
       </View>
       {isError ? (
         <View>

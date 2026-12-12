@@ -16,16 +16,9 @@ import { buildCoverUrl } from '../utils/coverUrl';
 interface BookCardProps {
   book: BookSummary;
   onPress: () => void;
-  isFavourite: boolean;
-  onToggleFavourite: () => void;
 }
 
-export function BookCard({
-  book,
-  onPress,
-  isFavourite,
-  onToggleFavourite,
-}: BookCardProps) {
+export function BookCard({ book, onPress }: BookCardProps) {
   const theme = useTheme();
   const [coverFailed, setCoverFailed] = useState(false);
   const coverUrl = buildCoverUrl(book.coverId);
@@ -125,10 +118,7 @@ export function BookCard({
             ) : null}
           </View>
         </Pressable>
-        <FavouriteToggle
-          isFavourite={isFavourite}
-          onPress={onToggleFavourite}
-        />
+        <FavouriteToggle workId={book.workId} />
       </View>
     </View>
   );
